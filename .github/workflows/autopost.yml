@@ -34,7 +34,7 @@ jobs:
 
       - name: Install tools
         run: |
-          pip install pillow
+          pip install pillow openpyxl
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
 
       - name: Run AutoPost
