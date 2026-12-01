@@ -20,7 +20,7 @@ DRY_RUN = os.environ.get("DRY_RUN") == "1"
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 VIDEO_EXTS = {".mp4", ".mov", ".m4v", ".webm"}
 MAX_REEL_SECONDS = 90
-AD_STYLE = "offer"   # "shop" = bright shop card with price/ORDER button, "impact" = dark dramatic, "mix" = shop and impact in turns, also "billboard", "poster", "classic"
+AD_STYLE = "mix"   # "shop" = bright shop card with price/ORDER button, "impact" = dark dramatic, "mix" = shop and impact in turns, also "billboard", "poster", "classic"
 
 # Promises printed on the posters. ONLY keep what is true for your shop.
 TRUST = ["Cash on Delivery", "Broken / wrong item? 3-day return", "Delivery all over India"]
