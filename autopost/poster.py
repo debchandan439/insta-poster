@@ -1,5 +1,6 @@
 """Billboard-style poster: bold colour, witty one-line headline, product big, brand strip at the bottom."""
 import colorsys
+import random
 from PIL import Image, ImageDraw, ImageFilter
 from . import config as C
 from .adimage import accent_from, font, cover
@@ -28,6 +29,31 @@ def _fit_headline(d, text, maxw, maxh, start=118):
             return f, lines, size
     f = font("Poppins-Bold.ttf", 40)
     return f, _wrap(d, text, f, maxw), 40
+
+
+PALETTES = [   # (background, headline colour, small-text colour)
+    ((236, 110, 25), (255, 255, 255), (255, 236, 205)),    # saffron
+    ((250, 196, 40), (70, 30, 10), (110, 60, 20)),         # sunshine yellow
+    ((112, 22, 34), (255, 226, 170), (255, 200, 140)),     # deep maroon + gold
+    ((250, 240, 222), None, (120, 70, 40)),                # cream (headline takes the product colour)
+    ((24, 92, 72), (255, 255, 255), (220, 240, 200)),      # forest green
+    ((28, 30, 70), (255, 214, 120), (230, 220, 200)),      # night blue + gold
+    ((214, 60, 90), (255, 255, 255), (255, 225, 230)),     # rose
+]
+
+
+def _pick_palette(accent, rng):
+    ok = []
+    for bg, ink, soft in PALETTES:
+        if bg is not None and sum((a - b) ** 2 for a, b in zip(bg, accent)) ** 0.5 < 110:
+            continue          # too close to the product colour, the product would vanish
+        ok.append((bg, ink, soft))
+    bg, ink, soft = rng.choice(ok)
+    if bg is None:
+        bg = _bg_colour(accent)
+    if ink is None:
+        ink = tuple(int(c * 0.6) for c in accent)
+    return bg, ink, soft
 
 
 def _bg_colour(accent):
@@ -66,15 +92,13 @@ def _rounded(im, radius=36):
     return out
 
 
-def build(path, headline, subline="", height=H):
+def build(path, headline, subline="", height=H, rng=None):
     """Returns (poster_part, strip_part, full_image)."""
     PH = height - STRIP
     prod, accent = _product(Image.open(path))
     is_card = prod.getchannel("A").getextrema()[0] == 255
-    bg = _bg_colour(accent)
-    light_bg = sum(bg) / 3 > 170
-    ink = (60, 25, 10) if light_bg else (255, 255, 255)
-    soft = (95, 55, 30) if light_bg else (255, 232, 200)
+    rng = rng or random.Random()
+    bg, ink, soft = _pick_palette(accent, rng)
 
     poster = Image.new("RGB", (W, PH), bg)
     d = ImageDraw.Draw(poster)
@@ -86,7 +110,7 @@ def build(path, headline, subline="", height=H):
     d = ImageDraw.Draw(poster)
     d.rectangle([22, 22, W - 23, PH - 23], outline=soft, width=3)
 
-    wide = prod.width / prod.height > 1.05
+    wide = prod.width / prod.height > 1.05 or rng.random() < 0.4   # sometimes stack even tall products
     if wide:   # headline on top, product below
         f, lines, size = _fit_headline(d, headline, W - 130, 330, 112)
         y = 80
@@ -144,3 +168,12 @@ def _strip(accent):
     d.rounded_rectangle([bx, 48, bx + bw, 122], radius=37, fill=accent)
     d.text((bx + 28, 64), C.AD_BUTTON, font=f, fill=(255, 255, 255))
     return s
+
+
+def fit_font(d, text, maxw, start, name="Poppins-Bold.ttf", low=14):
+    """Biggest font size (<= start) at which text fits in maxw."""
+    for size in range(start, low - 1, -1):
+        f = font(name, size)
+        if d.textlength(text, font=f) <= maxw:
+            return f
+    return font(name, low)
