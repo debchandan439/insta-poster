@@ -1,10 +1,11 @@
 """New photos in /incoming  ->  ad picture + reel + caption  ->  an Approve issue for the owner."""
 import datetime
 import os
+import random
 import re
 import shutil
 import traceback
-from . import adimage, billboard, headlines, poster, captioner, config as C, ghub, reelmaker, videoprep
+from . import adimage, billboard, headlines, impact, offer, poster, shop, captioner, config as C, ghub, reelmaker, videoprep
 
 
 def _slug(name):
@@ -68,9 +69,20 @@ def prepare_all():
             if mine:
                 captioner.LAST.update(mine)
             show_title = title if category in ("diya", "dhunuchi", "other") else ""
-            if C.AD_STYLE == "billboard":
+            style = C.AD_STYLE
+            if style == "mix":                      # a different look each time
+                style = random.choice(["impact", "shop", "offer"])
+            if style == "offer":
+                ph, band, full = offer.build(photo, captioner.LAST.get("headline", ""), captioner.LAST.get("subline", ""),
+                                             product or "")
+            elif style == "shop":
+                ph, band, full = shop.build(photo, captioner.LAST.get("headline", ""), captioner.LAST.get("subline", ""),
+                                            product or "")
+            elif style == "impact":
+                ph, band, full = impact.build(photo, captioner.LAST.get("headline", ""), captioner.LAST.get("subline", ""))
+            elif style == "billboard":
                 ph, band, full = billboard.build(photo, captioner.LAST.get("headline", ""), captioner.LAST.get("subline", ""))
-            elif C.AD_STYLE == "poster":
+            elif style == "poster":
                 ph, band, full = poster.build(photo, captioner.LAST.get("headline", ""), captioner.LAST.get("subline", ""))
             else:
                 ph, band, full = adimage.build(photo, show_title)
