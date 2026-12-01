@@ -26,7 +26,7 @@ AD_STYLE = "mix"   # "shop" = bright shop card with price/ORDER button, "impact"
 TRUST = ["Cash on Delivery", "Broken / wrong item? 3-day return", "Delivery all over India"]
 
 # "offer" style (festival offer poster)
-WHATSAPP = "90911 81862"
+WHATSAPP = "9091181862"
 WHATSAPP_LABEL = "ORDER ON WHATSAPP"
 OFFER_SMALL = "FESTIVAL"
 OFFER_BIG = "OFFER"
