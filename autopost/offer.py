@@ -51,6 +51,14 @@ def build(path, headline, subline="", product="", price="", rng=None):
     is_card = prod.getchannel("A").getextrema()[0] == 255
     img = _bg()
     d = ImageDraw.Draw(img)
+    models = sorted((C.ASSETS / "models").glob("*.png")) if (C.ASSETS / "models").exists() else []
+    cx, pw = W // 2, 400                       # product centre and half-width of the podium
+    if models:                                  # model on the left, product on the right
+        m = Image.open(random.choice(models)).convert("RGBA")
+        mh = PH - 430
+        m = m.resize((int(m.width * mh / m.height), mh), Image.LANCZOS)
+        img.alpha_composite(m, (-30, 430))
+        cx, pw = 790, 250
 
     # brand chip
     logo = Image.open(C.ASSETS / "logo_small.png").convert("RGB")
@@ -73,17 +81,16 @@ def build(path, headline, subline="", product="", price="", rng=None):
     # podium + hero
     area_top, area_bot = by + bh + 25, 930
     area_h = area_bot - area_top
-    r = min((W - 220) / prod.width, area_h / prod.height)
+    r = min((2 * pw - 40) / prod.width, area_h / prod.height)
     p = prod.resize((max(1, int(prod.width * r)), max(1, int(prod.height * r))), Image.LANCZOS)
     if is_card:
         p = poster._rounded(p)
-    cx = W // 2
     base = area_bot + 8
     pod = Image.new("RGBA", img.size, (0, 0, 0, 0))
     pd = ImageDraw.Draw(pod)
-    pd.ellipse([cx - 400, base - 40, cx + 400, base + 70], fill=(120, 70, 10, 255))
-    pd.ellipse([cx - 400, base - 60, cx + 400, base + 40], fill=GOLD)
-    pd.ellipse([cx - 340, base - 55, cx + 340, base + 22], fill=(255, 226, 140))
+    pd.ellipse([cx - pw, base - 40, cx + pw, base + 70], fill=(120, 70, 10, 255))
+    pd.ellipse([cx - pw, base - 60, cx + pw, base + 40], fill=GOLD)
+    pd.ellipse([cx - pw + 60, base - 55, cx + pw - 60, base + 22], fill=(255, 226, 140))
     img = Image.alpha_composite(img, pod)
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
     ImageDraw.Draw(sh).ellipse([cx - p.width * .4, base - 34, cx + p.width * .4, base + 6], fill=(70, 30, 0, 170))
@@ -93,10 +100,10 @@ def build(path, headline, subline="", product="", price="", rng=None):
     # product name pill
     d = ImageDraw.Draw(img)
     name = (product or "HANDMADE BY BHAKTIBOX").upper()
-    nf = poster.fit_font(d, name, W - 300, 40)
+    nf = poster.fit_font(d, name, 2 * pw - 90, 40)
     nw = int(d.textlength(name, font=nf)) + 90
-    d.rounded_rectangle([(W - nw) // 2, base + 52, (W + nw) // 2, base + 118], radius=33, fill=(255, 255, 255), outline=GOLD, width=4)
-    d.text((W // 2, base + 85), name, font=nf, fill=(120, 14, 30), anchor="mm")
+    d.rounded_rectangle([cx - nw // 2, base + 52, cx + nw // 2, base + 118], radius=33, fill=(255, 255, 255), outline=GOLD, width=4)
+    d.text((cx, base + 85), name, font=nf, fill=(120, 14, 30), anchor="mm")
 
     # trust strip
     img = img.convert("RGB")
