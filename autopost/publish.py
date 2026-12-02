@@ -30,8 +30,11 @@ def publish_slug(slug):
         jobs = (("Reel", f"{base}/reel.mp4",
                  lambda u, c: instagram.publish_reel(u, c, cover_url=f"{base}/cover.jpg")),)
     else:
+        has_cover = (C.QUEUE / slug / "cover.jpg").exists()   # photo Reels: first frame must not be black
+        reel_fn = ((lambda u, c: instagram.publish_reel(u, c, cover_url=f"{base}/cover.jpg"))
+                   if has_cover else instagram.publish_reel)
         jobs = (("ছবি", f"{base}/ad.jpg", instagram.publish_image),
-                ("Reel", f"{base}/reel.mp4", instagram.publish_reel))
+                ("Reel", f"{base}/reel.mp4", reel_fn))
     fb_fn = {"ছবি": facebook.post_photo, "Reel": facebook.post_reel}
     use_fb = facebook.enabled() and not C.DRY_RUN
     for kind, url, fn in jobs:
