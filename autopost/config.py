@@ -7,7 +7,7 @@ ASSETS = ROOT / "assets"
 INCOMING = ROOT / "incoming"
 QUEUE = ROOT / "queue"
 
-BRAND = "BhaktiBox"st
+BRAND = "BhaktiBox"
 AD_LINE_1 = "ALL ARE HANDMADE"
 AD_LINE_2 = "सब कुछ हाथ से बना"
 AD_BUTTON = "DM ME FOR PRICE"
