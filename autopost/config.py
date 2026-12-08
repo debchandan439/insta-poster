@@ -7,7 +7,7 @@ ASSETS = ROOT / "assets"
 INCOMING = ROOT / "incoming"
 QUEUE = ROOT / "queue"
 
-BRAND = "BhaktiBox"
+BRAND = "BhaktiBox"st
 AD_LINE_1 = "ALL ARE HANDMADE"
 AD_LINE_2 = "सब कुछ हाथ से बना"
 AD_BUTTON = "DM ME FOR PRICE"
@@ -20,8 +20,7 @@ DRY_RUN = os.environ.get("DRY_RUN") == "1"
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 VIDEO_EXTS = {".mp4", ".mov", ".m4v", ".webm"}
 MAX_REEL_SECONDS = 90
-AD_STYLE = "mix"   # "shop" = bright shop card with price/ORDER button, "impact" = dark dramatic, "mix" = shop and impact in turns, also "billboard", "poster", "classic"
-
+AD_STYLE = "clean"   # clean, bold, shop, impact, offer, or mix
 # Promises printed on the posters. ONLY keep what is true for your shop.
 TRUST = ["Cash on Delivery", "Broken / wrong item? 3-day return", "Delivery all over India"]
 
@@ -31,3 +30,12 @@ WHATSAPP_LABEL = "ORDER ON WHATSAPP"
 OFFER_SMALL = "FESTIVAL"
 OFFER_BIG = "OFFER"
 OFFER_FALLBACK = "Handmade with bhakti"
+# "bold" style (dark poster with big headline, yellow sweep)
+BOLD_TAG = "HAND MADE PUJA ESSENTIALS"
+BOLD_TOP = "ASLI HANDMADE"
+
+# "clean" style (flyer layout, no offer printed)
+CLEAN_SUB = "HAND MADE WITH BHAKTI"
+
+# Reel motion: "mix" = a different one each time
+REEL_STYLE = "mix"
