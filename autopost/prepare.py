@@ -5,7 +5,7 @@ import random
 import re
 import shutil
 import traceback
-from . import adimage, billboard, headlines, impact, offer, poster, shop, captioner, config as C, ghub, reelmaker, videoprep
+from . import adimage, billboard, bold, clean, headlines, impact, offer, poster, shop, captioner, config as C, ghub, reelmaker, videoprep
 
 
 def _slug(name):
@@ -71,8 +71,14 @@ def prepare_all():
             show_title = title if category in ("diya", "dhunuchi", "other") else ""
             style = C.AD_STYLE
             if style == "mix":                      # a different look each time
-                style = random.choice(["impact", "shop", "offer"])
-            if style == "offer":
+                style = random.choice(["impact", "shop", "offer", "bold", "clean"])
+            if style == "clean":
+                ph, band, full = clean.build(photo, captioner.LAST.get("headline", ""), captioner.LAST.get("subline", ""),
+                                             product or "")
+            elif style == "bold":
+                ph, band, full = bold.build(photo, captioner.LAST.get("headline", ""), captioner.LAST.get("subline", ""),
+                                            product or "")
+            elif style == "offer":
                 ph, band, full = offer.build(photo, captioner.LAST.get("headline", ""), captioner.LAST.get("subline", ""),
                                              product or "")
             elif style == "shop":
