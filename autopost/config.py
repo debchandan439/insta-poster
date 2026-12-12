@@ -20,7 +20,7 @@ DRY_RUN = os.environ.get("DRY_RUN") == "1"
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 VIDEO_EXTS = {".mp4", ".mov", ".m4v", ".webm"}
 MAX_REEL_SECONDS = 90
-AD_STYLE = "clean"   # clean, bold, shop, impact, offer, or mix
+AD_STYLE = "week"   # clean, bold, shop, impact, offer, or mix
 # Promises printed on the posters. ONLY keep what is true for your shop.
 TRUST = ["Cash on Delivery", "Broken / wrong item? 3-day return", "Delivery all over India"]
 
@@ -36,6 +36,7 @@ BOLD_TOP = "ASLI HANDMADE"
 
 # "clean" style (flyer layout, no offer printed)
 CLEAN_SUB = "HAND MADE WITH BHAKTI"
+WEEK_STYLES = ["wave", "delivery", "circle", "split", "slant", "yellow", "pastel"]
 
 # Reel motion: "mix" = a different one each time
 REEL_STYLE = "mix"
